@@ -45,3 +45,5 @@ srcinfo
 mapfile
 orbitbits
 ORBITBITS
+msrv
+clippy
