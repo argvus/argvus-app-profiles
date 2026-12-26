@@ -13,8 +13,8 @@ case "$YAZI" in
     spf|superfile) YAZI="argvus --spf" ;;
     yazi) YAZI="argvus --yazy" ;;
 esac
-ZATHURA="${PDF_VIEWER:-zathura}"
-IMAGE_VIEWER="${IMAGE_VIEWER:-imv}"
+PDF_VIEWER="${PDF_VIEWER:-argvus-viewer}"
+IMAGE_VIEWER="${IMAGE_VIEWER:-argvus-viewer}"
 VIDEO_PLAYER="${VIDEO_PLAYER:-mpv}"
 AUDIO_PLAYER="${AUDIO_PLAYER:-audacious}"
 ARCHIVE_APP="${ARCHIVE_APP:-xarchiver}"
@@ -71,8 +71,12 @@ case "$mime" in
     application/x-shellscript)
         "$TERMINAL_EDITOR" "$target"
         ;;
-    application/pdf|application/x-pdf|application/x-bzpdf|application/x-gzpdf|image/vnd.pdf|image/vnd.djvu|image/vnd.djvu+multipage)
-        "$ZATHURA" "$target" >/dev/null 2>&1 &
+    application/pdf|application/x-pdf|image/vnd.pdf)
+        "$PDF_VIEWER" "$target" >/dev/null 2>&1 &
+        ;;
+    # Not every PDF viewer reads these; the desktop knows one that does.
+    application/x-bzpdf|application/x-gzpdf|image/vnd.djvu|image/vnd.djvu+multipage)
+        xdg-open "$target" >/dev/null 2>&1 &
         ;;
     image/*)
         "$IMAGE_VIEWER" "$target" >/dev/null 2>&1 &
