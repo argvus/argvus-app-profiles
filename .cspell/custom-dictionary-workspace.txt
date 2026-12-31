@@ -47,3 +47,4 @@ orbitbits
 ORBITBITS
 msrv
 clippy
+checkdepends
